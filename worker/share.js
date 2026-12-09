@@ -23,8 +23,11 @@ export async function sharePage(request, env, url) {
 
   const site = 'Sacinandana Swami';
   const title = t ? t.title : site;
+  // Braj Sounds: no names shown (owner, 9 Dec 2026; as shownArtist in app.js), and they're not kirtans.
+  const by = t && t.type !== 'Braj Sounds' ? t.artist : '';
+  const kind = t?.section === 'japa' ? t.type : t?.type === 'Bhajans' ? 'Bhajan' : 'Mahamantra kirtan';
   const description = t
-    ? [t.artist, t.type === 'Bhajans' ? 'Bhajan' : 'Mahamantra kirtan', [t.place, t.year].filter(Boolean).join(' '), t.duration && duration(t.duration)].filter(Boolean).join(' · ')
+    ? [by, kind, [t.place, t.year].filter(Boolean).join(' '), t.duration && duration(t.duration)].filter(Boolean).join(' · ')
     : 'Kirtans, bhajans and guided japa. Listen online or save for offline.';
   const picture = t?.cover || photos.find(p => p.person === t?.artist)?.src || 'icons/icon-512.png';
   const image = new URL(picture, url.origin).href;
@@ -39,6 +42,6 @@ export async function sharePage(request, env, url) {
   <meta name="twitter:card" content="summary">`;
   const html = index
     .replace('<head>', `<head>\n  ${tags}`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(t ? `${title} · ${t.artist}` : site)}</title>`);
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(t ? [title, by].filter(Boolean).join(' · ') : site)}</title>`);
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
 }

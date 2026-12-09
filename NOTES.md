@@ -5,6 +5,11 @@ Tick items off (or delete them) as they're done.
 
 ## Changes still to make
 
+- **Done (9 Dec): new Braj Sounds pictures.** Vrindavan Sounds shows Maharaja walking at sunrise, and
+  The Sounds of Govardhan shows him sitting under the tree (your two photos in Thumbnails; the square
+  versions are in Thumbnails/Adjusted). The Braj Sounds picture on Home and the Japa page is unchanged.
+  The two names (Bhaktin Birute, Pran Krishna das Babaji) no longer show on the tracks, in the player
+  or on the lock screen: they read "Braj Sounds" alone.
 - **Audit: done (23 Nov).** Checked that every kirtan plays and has its picture, every Japa video and
   SoundCloud track, every YouTube link (318) and lyrics page still works, every page on a phone in
   light and dark, and that the lecture job and storage are fine (5.6 GB of the free 10 GB). All good.

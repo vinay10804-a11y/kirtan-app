@@ -52,7 +52,14 @@ R2 bucket `kirtans` at `/stream/*`.
   in `Kirtans/Japa/Braj Sounds/` are named "<Who> | <Title>" (classify.mjs credits them; stereo music encode,
   not the mono speech one): Bhaktin Birute's "Vrindavan Sounds" (her Kusum Sarovar picture is also the
   section's, art/sections/braj-sounds.jpg) and Pran Krishna das Babaji's "The Sounds of Govardhan" (his
-  SoundCloud blocks embedding). One short list (no year groups, no Play/Shuffle), ⬇ Save offline, and
+  SoundCloud blocks embedding). Their covers (owner, 9 Dec 2026: "change braj sounds track covers to this …
+  use one each") are two photos of Maharaja the owner put in Thumbnails (DSC00069…, walking at sunrise →
+  Vrindavan Sounds; 76e5d8e6…, sitting under a tree → Govardhan), squared by hand into `Thumbnails/Adjusted/
+  Braj Sounds - <title>.jpg` and set as each entry's `thumbFile` in catalog.json (Japa isn't in the Excel
+  list, so that field is where its picture is chosen). Their makers' names aren't shown anywhere (owner,
+  9 Dec 2026: "remove the artist name on the track … get rid of those"): `artist` still holds the name
+  from the file name, but `shownArtist()` in app.js (rows, player, lock screen, ⋯, queue, playlists, the
+  download's file name) and worker/share.js leave it out, so they read "Braj Sounds" alone. One short list (no year groups, no Play/Shuffle), ⬇ Save offline, and
   "Download file" in ⋯ (`FILE_DOWNLOADS`, `downloadFile`: `/stream/…?file=<name>` makes the Worker send it as
   an attachment). The tabs keep their full names ("Guided Japa": the owner
   didn't want it cut to "Guided", 5 Nov 2026); under 460px the tab text and gaps shrink with the screen
