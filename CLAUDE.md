@@ -23,8 +23,13 @@ R2 bucket `kirtans` at `/stream/*`.
 - `publish.sh`: the full pipeline on a Mac.
 - Beside the project (in ~/Desktop/SNS Kirtan Platform): `Kirtans/` (originals; never move or rename a
   published one, its id comes from its path), `Kirtans list.xlsx`, `Thumbnails/` (SNS, GK, Bhajans,
-  Adjusted), `Photos of SNS/`, and "READ ME - what's in this folder.txt" for the owner. Keep these names:
-  the tools find things by them. `build/audio` holds only the current (aac96lv) copies.
+  Adjusted, Japa; numbered covers like `168.jpg` loose at its top), `Photos of SNS/`, and "READ ME -
+  what's in this folder.txt" for the owner. Keep these names: the tools find things by them.
+  `build/audio` holds the current (aac96lv) copies of new recordings only: on 9 Dec 2026 (owner: "the
+  kirtan platform folder is taking up 16gb … clean up anything unnecessary") its 5.1 GB went to the
+  Trash after all 220 were checked live at their exact sizes; upload.mjs skips files that aren't there
+  and the build reuses published entries, so it can be emptied again after any publish. The owner
+  chose to keep the 8.2 GB of originals in `Kirtans/`.
 
 ## Decisions the owner has made (keep them)
 - Only two artists: **Sacinandana Swami** and **Gour Krishna** (not "Gopal", and no Radhanath Swami
@@ -63,7 +68,7 @@ R2 bucket `kirtans` at `/stream/*`.
   section's until 9 Dec 2026, when the owner asked for Maharaja at sunrise on Home too:
   art/sections/braj-sounds-2.jpg, a square around him from DSC00069…) and Pran Krishna das Babaji's "The Sounds of Govardhan" (his
   SoundCloud blocks embedding). Their covers (owner, 9 Dec 2026: "change braj sounds track covers to this …
-  use one each") are two photos of Maharaja the owner put in Thumbnails (DSC00069…, walking at sunrise →
+  use one each") are two photos of Maharaja the owner put in Thumbnails (now Thumbnails/Japa; DSC00069…, walking at sunrise →
   Vrindavan Sounds; 76e5d8e6…, sitting under a tree → Govardhan), squared by hand into `Thumbnails/Adjusted/
   Braj Sounds - <title>.jpg` and set as each entry's `thumbFile` in catalog.json (Japa isn't in the Excel
   list, so that field is where its picture is chosen). Their makers' names aren't shown anywhere (owner,
