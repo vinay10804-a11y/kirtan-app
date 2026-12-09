@@ -271,8 +271,11 @@ async function keepArt(t) {
     if (!(await cache.match(src))) await cache.add(src);
   } catch {}
 }
+// Braj Sounds are other people's recordings, but the owner doesn't want their names shown (9 Dec 2026):
+// the name stays in the data (`artist`, from the file name) and only the screen leaves it out.
+const shownArtist = t => (t.type === 'Braj Sounds' ? '' : t.artist);
 function collectionName(t) {
-  return t.section === 'japa' ? `${t.type} · ${t.artist}` : t.artist;
+  return t.section === 'japa' ? [t.type, shownArtist(t)].filter(Boolean).join(' · ') : t.artist;
 }
 
 // In-page confirmation, since native browser dialogs are clunky and blocked in some views.
@@ -434,7 +437,7 @@ function trackMeta(t, opts = {}) {
       !pos && S.played.has(t.id) && `<span class="played">${icon('tick')}Played</span>`].filter(Boolean).join(' · ');
   }
   if (opts.source) parts.push(esc(t.section === 'japa' ? t.type : t.artist));
-  if (opts.by) parts.push(esc(t.artist));
+  if (opts.by && shownArtist(t)) parts.push(esc(shownArtist(t)));
   if (opts.year && t.year) parts.push(t.year);
   if (opts.place && (t.place || t.album)) parts.push(esc(t.place || t.album));
   if (opts.date && t.date) parts.push(fmtDate(t.date));
@@ -951,7 +954,7 @@ function playlistView(id) {
   const list = playlistTracks(p);
   const key = `pl:${p.id}`;
   const editing = S.plEdit === p.id && list.length > 0;
-  const editMeta = t => (isLecture(t) ? [lectDate(t), t.place] : [t.artist, t.year]).filter(Boolean).map(esc).join(' · ');
+  const editMeta = t => (isLecture(t) ? [lectDate(t), t.place] : [shownArtist(t), t.year]).filter(Boolean).map(esc).join(' · ');
   const rows = editing
     ? `<p class="note pl-hint">Drag ${icon('grip')} to change the order, or tap ${icon('x')} to take one out.</p>
       <ul class="tracks pl-edit" data-pl="${p.id}">${list.map(t => `<li class="track has-thumb" data-id="${t.id}">
@@ -2786,7 +2789,7 @@ function renderAddList() {
     const on = p.ids.includes(t.id);
     const lecture = isLecture(t);
     const meta = (lecture ? [lectDate(t), t.title.startsWith(t.ref) ? '' : t.ref, t.place, t.duration && fmtDur(t.duration)]
-      : [t.artist, t.type, t.year, fmtDur(t.duration)]).filter(Boolean).map(esc).join(' · ');
+      : [shownArtist(t), t.type, t.year, fmtDur(t.duration)]).filter(Boolean).map(esc).join(' · ');
     const data = `data-action="pl-add-toggle" data-pl="${p.id}" data-id="${t.id}"`;
     return `<li class="track add-row${lecture ? '' : ' has-thumb'}">
       <button class="track-main" ${data} tabindex="-1">${lecture ? '' : `<span class="track-thumb">${artHTML(t, true)}</span>`}<span class="track-text"><span class="track-title">${esc(t.title)}</span>
@@ -3267,7 +3270,7 @@ async function onDownloadTap(id) {
 function downloadFile(t) {
   if (!t) return;
   if (!isOnline()) return toast('Connect to the internet to download');
-  const name = `${t.title} – ${t.artist}.m4a`;
+  const name = `${[t.title, shownArtist(t)].filter(Boolean).join(' – ')}.m4a`;
   const a = document.createElement('a');
   a.href = `${t.src}?file=${encodeURIComponent(name)}`;
   a.download = name;
