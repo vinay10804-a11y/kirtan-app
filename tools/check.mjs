@@ -52,6 +52,12 @@ const checks = [
   ['Playlists: Add sheet, Edit playlist, multi-select picker', app.includes('function openAddSheet') && app.includes("case 'pl-edit'") && app.includes('function renderPicker')],
   ['Playlist name box stays clear of the iPhone keyboard', css.includes('dialog.menu.name-menu')],
   ['Swipe down anywhere on the player closes it', app.includes("player.addEventListener('touchmove'")],
+  ['Braj Sounds section picture on Home is Maharaja at sunrise (9 Dec)', app.includes("'Braj Sounds': 'art/sections/braj-sounds-2.jpg'") && sw.includes("'art/sections/braj-sounds-2.jpg'")],
+  ['Japa Inspirations and Living Name play in the app: hosted, in set order, SoundCloud artwork, new ones fetched on publish (9 Dec)',
+    app.includes('const own = new Map(audioTracks.filter(t => t.sc).map(t => [t.sc, t]));') && app.includes('!hosted.has(v.id)')
+    && read('tools/build.mjs').includes("t.rel?.match(/\\[(\\d{5,})\\]/)") && read('tools/fetch-japa.sh').includes('-x --embed-thumbnail')
+    && read('publish.sh').includes('tools/fetch-japa.sh "$SRC" --soundcloud')
+    && JSON.parse(read('site/catalog.json')).tracks.filter(t => t.sc && t.cover).length >= 55],
   ['Braj Sounds show no artist names on screen, in share previews or download names (9 Dec)', app.includes("const shownArtist = t => (t.type === 'Braj Sounds' ? '' : t.artist);") && app.includes('if (opts.by && shownArtist(t))') && read('worker/share.js').includes("t.type !== 'Braj Sounds' ? t.artist : ''")],
   ['Braj Sounds covers are the owner\'s pictures of Maharaja (9 Dec)', (() => { const c = JSON.parse(read('site/catalog.json')).tracks; return c.find(t => t.id === '3b4ac94c6511bcd8')?.thumbFile === 'Adjusted/Braj Sounds - Vrindavan Sounds.jpg' && c.find(t => t.id === '01fef4e563851ec3')?.thumbFile === 'Adjusted/Braj Sounds - The Sounds of Govardhan.jpg'; })()],
   ['Faint grey text is readable in light mode, #747874 not #8f938f (audit, 23 Nov)', css.includes('--ink-3: #747874;')],

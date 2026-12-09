@@ -4,7 +4,7 @@
 // A slow or dead connection (e.g. on the Underground) falls back to the saved
 // copies after a few seconds instead of leaving the app blank.
 
-const VERSION = 'd51c82c57e';
+const VERSION = 'c733764ece';
 const SHELL_CACHE = `shell-${VERSION}`;
 const AUDIO_CACHE = 'kirtan-audio';
 const RUNTIME_CACHE = 'runtime';
@@ -16,7 +16,7 @@ const SHELL = [
   'catalog.json', 'photos.json', 'videos.json', 'lyrics.json', 'library.js',
   'art/card-1.webp',
   'art/sections/sacinandana-swami.jpg', 'art/sections/gour-krishna-2.jpg', 'art/sections/guided-japa.jpg',
-  'art/sections/japa-inspirations.jpg', 'art/sections/living-name-meditations.jpg',
+  'art/sections/japa-inspirations.jpg', 'art/sections/living-name-meditations.jpg', 'art/sections/braj-sounds-2.jpg',
   'icons/icon-192.png', 'icons/favicon.png', 'apple-touch-icon.png',
   'fonts/eb-garamond-latin.woff2', 'fonts/eb-garamond-latin-ext.woff2',
   'fonts/eb-garamond-italic-latin.woff2', 'fonts/eb-garamond-italic-latin-ext.woff2',

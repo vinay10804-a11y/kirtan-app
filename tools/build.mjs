@@ -313,6 +313,20 @@ async function main() {
     const yt = t.rel?.match(/\[([A-Za-z0-9_-]{11})\]/)?.[1] || videos[t.id];
     if (yt) t.yt = yt; else delete t.yt;
   }
+  // Japa Inspirations and Living Name Meditations (owner, 9 Dec 2026: "download all of them and put
+  // them natively in the app"): tools/fetch-japa.sh saves them with [<SoundCloud id>] in the file name
+  // and the SoundCloud artwork inside (extractCover makes it the cover). site/videos.json has each
+  // one's clean title and place in the set. `added` is its SoundCloud date, so the 55 don't fill
+  // Home's Recently added: they were in the app before, playing from SoundCloud.
+  const soundcloud = new Map(JSON.parse(await fs.readFile(path.join(ROOT, 'site/videos.json'), 'utf8').catch(() => '[]'))
+    .filter(v => v.source === 'soundcloud').map(v => [v.id, v]));
+  for (const t of tracks) {
+    const sc = t.section === 'japa' && t.rel?.match(/\[(\d{5,})\]/)?.[1];
+    if (!sc) continue;
+    t.sc = sc;
+    const v = soundcloud.get(sc);
+    if (v) Object.assign(t, { title: v.title, order: v.order, ...(v.date && { added: Date.parse(v.date) }) });
+  }
   // The owner's "Kirtans list.xlsx": edits, thumbnails, hidden kirtans.
   await applySheet(tracks);
   const totalMB = tracks.reduce((s, t) => s + t.size, 0) / 1e6;

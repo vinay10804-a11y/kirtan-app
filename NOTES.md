@@ -5,6 +5,12 @@ Tick items off (or delete them) as they're done.
 
 ## Changes still to make
 
+- **Done (9 Dec): Japa Inspirations and Living Name now play inside the app.** All 55 (30 talks,
+  25 meditations) are downloaded from SoundCloud into Kirtans/Japa and hosted with the kirtans,
+  in the same order and with the same pictures. They play in the app's player (lock screen,
+  queue, favourites, playlists) and each has ⬇ Save offline. When Maharaja adds a new one to
+  either SoundCloud set, the next publish downloads it by itself.
+- **Done (9 Dec): the Braj Sounds picture on Home** is now Maharaja walking at sunrise.
 - **Done (9 Dec): new Braj Sounds pictures.** Vrindavan Sounds shows Maharaja walking at sunrise, and
   The Sounds of Govardhan shows him sitting under the tree (your two photos in Thumbnails; the square
   versions are in Thumbnails/Adjusted). The Braj Sounds picture on Home and the Japa page is unchanged.
