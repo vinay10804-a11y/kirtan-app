@@ -37,21 +37,31 @@ R2 bucket `kirtans` at `/stream/*`.
   photos). Check new downloads against the app's recordings first: one SoundCloud upload was a copy of
   a kirtan already in the app under another name.
 - Kirtans page: artist switch → Mahamantra/Bhajans tabs → browse by Year / Place / Length chips.
-- Japa (owner's choice, 19 Oct 2026): nothing is downloaded. Guided Japa are YouTube video cards with
+- Guided Japa (owner's choice, 19 Oct 2026): nothing is downloaded. They are YouTube video cards with
   no extra buttons: tapping the picture or title opens the in-app YouTube player (`#video-dialog`), full
   screen on phones and as large as fits elsewhere, since YouTube picks quality from player size; it asks
-  for `vq=hd1080` and allows full screen (owner: "high quality", 22 Oct 2026). Japa Inspirations
-  (the SoundCloud set "japa-inspirations", owner's choice 22 Oct 2026) and Living Name Meditations are
-  SoundCloud tracks, each row with its artwork, that open SoundCloud's player under the title.
-  `tools/videos.mjs` writes the list to `site/videos.json`. Guided Japa videos are listed in
-  `tools/guided-japa.txt`. If audio copies are ever added (Kirtans/Japa), "Listen here" uses them instead.
+  for `vq=hd1080` and allows full screen (owner: "high quality", 22 Oct 2026). Guided Japa videos are
+  listed in `tools/guided-japa.txt`; `tools/videos.mjs` writes the Japa list to `site/videos.json`.
+- Japa Inspirations (the SoundCloud set "japa-inspirations", owner's choice 22 Oct 2026) and Living Name
+  Meditations are hosted here since 9 Dec 2026 (owner: "download all of them and put them natively in the
+  app … keep the exact same thumbnails … an option to download the audio to save offline"; until then
+  they opened SoundCloud's player). `tools/fetch-japa.sh --soundcloud` (every `./publish.sh`, after
+  videos.mjs; archive `Kirtans/Japa/.downloaded.txt`) saves new ones to `Kirtans/Japa/<Collection>/
+  <date> <SoundCloud title> [<SoundCloud id>].m4a` with the artwork embedded (`--embed-thumbnail`; no
+  mutagen here, yt-dlp uses ffmpeg). The build gives each `sc` (that id) plus its videos.json title and
+  `order`, and `added` = its SoundCloud date (so they don't fill Recently added); the cover is the
+  embedded artwork (`extractCover`), i.e. the same picture SoundCloud showed. Mono speech encode like
+  all japa (SoundCloud only serves 96 kbps AAC). `japaView` lists the set in SoundCloud order as normal
+  rows (play in the player, ⬇ Save offline, ⋯, Play/Shuffle), falling back to the old SoundCloud row
+  (`scRow`) for one not yet published; Search doesn't list hosted ones twice; play-on keeps set order.
 - Braj Sounds (owner, 5 Nov 2026: first "Vrindavan sounds", "download it… in a way that it doesn't take too
   much space in the japa section", "also want a download option", "rename it to Braj sounds"): a fourth Japa
   tab of recordings by others, downloaded from SoundCloud and hosted here like the kirtans (R2 `stream/`).
   Both SoundCloud uploads say "all rights reserved"; the owner said he has both uploaders' permission. Files
   in `Kirtans/Japa/Braj Sounds/` are named "<Who> | <Title>" (classify.mjs credits them; stereo music encode,
-  not the mono speech one): Bhaktin Birute's "Vrindavan Sounds" (her Kusum Sarovar picture is also the
-  section's, art/sections/braj-sounds.jpg) and Pran Krishna das Babaji's "The Sounds of Govardhan" (his
+  not the mono speech one): Bhaktin Birute's "Vrindavan Sounds" (her Kusum Sarovar picture was the
+  section's until 9 Dec 2026, when the owner asked for Maharaja at sunrise on Home too:
+  art/sections/braj-sounds-2.jpg, a square around him from DSC00069…) and Pran Krishna das Babaji's "The Sounds of Govardhan" (his
   SoundCloud blocks embedding). Their covers (owner, 9 Dec 2026: "change braj sounds track covers to this …
   use one each") are two photos of Maharaja the owner put in Thumbnails (DSC00069…, walking at sunrise →
   Vrindavan Sounds; 76e5d8e6…, sitting under a tree → Govardhan), squared by hand into `Thumbnails/Adjusted/

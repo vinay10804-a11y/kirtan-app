@@ -14,8 +14,8 @@ const JAPA_ORDER = ['Guided Japa', 'Japa Inspirations', 'Living Name Meditations
 const JAPA_TABS = { 'Japa Inspirations': 'Inspirations', 'Living Name Meditations': 'Living Name' };
 const JAPA_ABOUT = {
   'Guided Japa': 'Full sessions in which Sacinandana Swami guides you through chanting your rounds. Tap a session to watch it here.',
-  'Japa Inspirations': 'Short talks and reflections from Sacinandana Swami to bring fresh attention to your chanting. They play here from SoundCloud.',
-  'Living Name Meditations': 'Guided meditations from The Living Name, Sacinandana Swami’s book on chanting with attention and feeling. They play here from SoundCloud.',
+  'Japa Inspirations': 'Short talks and reflections from Sacinandana Swami to bring fresh attention to your chanting. Save any of them to play offline.',
+  'Living Name Meditations': 'Guided meditations from The Living Name, Sacinandana Swami’s book on chanting with attention and feeling. Save any of them to play offline.',
   'Braj Sounds': 'Recorded in Vrindavan and at Govardhan, to chant your rounds with. Save one to play offline, or choose Download file in its ⋯ menu.',
 };
 // What one item of a japa collection is called ("25 meditations").
@@ -250,7 +250,7 @@ const SECTION_ART = {
   'Guided Japa': 'art/sections/guided-japa.jpg',
   'Japa Inspirations': 'art/sections/japa-inspirations.jpg',
   'Living Name Meditations': 'art/sections/living-name-meditations.jpg',
-  'Braj Sounds': 'art/sections/braj-sounds.jpg',
+  'Braj Sounds': 'art/sections/braj-sounds-2.jpg', // Maharaja at sunrise (owner, 9 Dec 2026); was Bhaktin Birute's Kusum Sarovar
   Lectures: 'art/sections/sacinandana-swami.jpg',
 };
 function collectionArt(name) {
@@ -617,7 +617,7 @@ function homeView() {
       </div>
       <div class="entry">
         <a class="entry-head" href="#/japa"><h2>Japa</h2>${icon('right')}</a>
-        <p>Chant your rounds with Sacinandana Swami. Guided japa sessions play here from YouTube; Japa Inspirations and Living Name meditations play here from SoundCloud. Braj Sounds, recorded in the holy places, are here to chant with.</p>
+        <p>Chant your rounds with Sacinandana Swami. Guided japa sessions play here from YouTube. Japa Inspirations, Living Name meditations and Braj Sounds (recorded in the holy places) play here, and you can save them to listen offline.</p>
         <div class="entry-links">${japaLinks || '<p class="muted">Japa sessions appear here once they’re published.</p>'}</div>
       </div>
       <div class="entry">
@@ -693,11 +693,19 @@ function japaView(colSlug) {
   const videos = S.videos.filter(v => v.collection === col);
 
   if (videos.some(isSC)) {
-    // SoundCloud tracks: one list in the order of the set, each playing in place.
+    // Japa Inspirations and Living Name (owner, 9 Dec 2026: "within the app, with an option to download
+    // the audio to save offline … keep the exact same thumbnails"): hosted here like the kirtans (`sc` is
+    // the SoundCloud id) and played in the app's own player, in the order of the SoundCloud set, each
+    // with its SoundCloud artwork as its cover. One that isn't published here yet (new on SoundCloud
+    // since the last publish) still opens SoundCloud's player under its title.
     const list = videos.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+    const own = new Map(audioTracks.filter(t => t.sc).map(t => [t.sc, t]));
+    S.lists[key] = list.map(v => own.get(v.id)?.id).filter(Boolean);
+    let i = 0;
+    const rows = list.map(v => (own.has(v.id) ? trackRow(own.get(v.id), i++, key) : scRow(v))).join('');
     return `${header}${tabBar}${about}
-      <div class="list-head"><p class="page-sub">${plural(list.length, JAPA_UNIT[col] || 'recording')} · ${fmtHours(sum(list, v => v.duration))}</p></div>
-      <ul class="tracks sc-list">${list.map(scRow).join('')}</ul>`;
+      <div class="list-head"><p class="page-sub">${plural(list.length, JAPA_UNIT[col] || 'recording')} · ${fmtHours(sum(list, v => v.duration))}</p>${playActions(key)}</div>
+      <ul class="tracks${i < list.length ? ' sc-list' : ''}">${rows}</ul>`;
   }
 
   if (videos.length) {
@@ -749,8 +757,8 @@ function videoCard(v, track, listKey) {
   </article>`;
 }
 
-// A SoundCloud track (a Living Name meditation or a Japa Inspiration): tapping it
-// opens SoundCloud's player under the title. Its artwork, when it has one, is the thumbnail.
+// A SoundCloud track (a Living Name meditation or a Japa Inspiration) not yet hosted here: tapping
+// it opens SoundCloud's player under the title. Its artwork, when it has one, is the thumbnail.
 function scRow(v) {
   const thumb = v.thumb ? `<img class="sc-thumb" src="${esc(v.thumb.replace('-t300x300.', '-large.'))}" alt="" loading="lazy" onerror="this.remove()">` : '';
   return `<li class="sc-item">
@@ -868,7 +876,9 @@ function searchResults() {
   const words = q.split(/\s+/);
   const match = text => { const hay = norm(text); return words.every(w => hay.includes(w)); };
   const hits = S.tracks.filter(t => match(`${t.title} ${t.album || ''} ${t.place || ''} ${t.artist} ${t.type} ${t.year || ''} ${t.type === 'Mahamantra' ? 'hare krishna kirtan' : ''}`)).slice(0, 150);
-  const vids = S.videos.filter(v => match(`${v.title} ${v.collection} ${(v.date || '').slice(0, 4)} japa`));
+  // SoundCloud tracks hosted here are found as Japa audio, not twice.
+  const hosted = new Set(S.tracks.filter(t => t.sc).map(t => t.sc));
+  const vids = S.videos.filter(v => !hosted.has(v.id) && match(`${v.title} ${v.collection} ${(v.date || '').slice(0, 4)} japa`));
   const k = hits.filter(t => t.section !== 'japa');
   const j = hits.filter(t => t.section === 'japa');
   // Lectures, with the Lectures page's forgiving search; "See all" opens it there.
@@ -1455,7 +1465,8 @@ function keepListening() {
   const page = t.section === 'lecture'
     ? (t.dm ? S.dm : S.lectures).filter(x => x.language === t.language)
     : S.tracks.filter(x => x.section === t.section && x.artist === t.artist && x.type === t.type && !x.hidden)
-      .sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title, undefined, { numeric: true }));
+      // Japa Inspirations and Living Name go on in the order of their SoundCloud set.
+      .sort((a, b) => (a.order || 0) - (b.order || 0) || (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title, undefined, { numeric: true }));
   const at = page.findIndex(x => x.id === t.id);
   const queued = new Set(S.queue);
   const more = [...page.slice(at + 1), ...page.slice(0, Math.max(0, at))].map(x => x.id).filter(id => !queued.has(id)).slice(0, 30);

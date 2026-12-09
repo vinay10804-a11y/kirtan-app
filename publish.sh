@@ -3,7 +3,7 @@
 #
 #   ./publish.sh                 # uses the Kirtans folder next to this project
 #   ./publish.sh --no-fetch      # don't refresh the Japa list from YouTube and SoundCloud
-#   ./publish.sh --download      # also download Japa audio/video and the Spotify playlists (many GB)
+#   ./publish.sh --download      # also download Guided Japa audio/video and the Spotify playlists (many GB)
 #   ./publish.sh --forget-missing  # remove recordings whose originals were deleted from the folder
 #   ./publish.sh /other/folder
 #
@@ -41,7 +41,8 @@ fi
 [ -d node_modules ] || npm install --no-audit --no-fund
 W=./node_modules/.bin/wrangler
 
-# Japa plays from YouTube and SoundCloud, so normally only its list is refreshed.
+# Guided Japa plays from YouTube, so normally only its list is refreshed. Japa Inspirations and
+# Living Name are hosted here (owner, 9 Dec 2026): any new ones on SoundCloud are downloaded (small).
 if [ "$DOWNLOAD" = 1 ]; then
   echo "== Downloading japa sessions"
   tools/fetch-japa.sh "$SRC"
@@ -51,6 +52,7 @@ fi
 if [ "$FETCH" = 1 ]; then
   echo "== Refreshing the Japa list"
   node tools/videos.mjs
+  [ "$DOWNLOAD" = 1 ] || { echo "== New Japa Inspirations and Living Name recordings"; tools/fetch-japa.sh "$SRC" --soundcloud; }
 fi
 
 echo "== Photos"
