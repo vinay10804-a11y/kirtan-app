@@ -30,7 +30,7 @@ the changes when asked in plain English. Hosting costs nothing at its present si
 | **Japa Inspirations** | 30 short talks | Our own storage |
 | **Living Name Meditations** | 25 meditations from the book *The Living Name* | Our own storage |
 | **Braj Sounds** | 2 recordings from Vrindavan and Govardhan, to chant with | Our own storage |
-| **Lectures** (password) | More than 6,900, from 1985 to today, with search. About 4,400 English ones have a transcript that follows along; 254 have a video. | The Saranagati Library's website |
+| **Lectures** (password) | More than 6,900, from 1985 to today, with search. About 4,400 English ones have a transcript that follows along; 261 have a video. | The Saranagati Library's website |
 | **Disciple meetings** (separate password) | Private recordings for disciples | The Saranagati Library's private area |
 
 **What listeners can do:** save recordings offline, make playlists and favourites, queue and shuffle, set

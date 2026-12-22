@@ -11,9 +11,13 @@ Tick items off (or delete them) as they're done.
   your Google Drive are now copied to the private GitHub backup each time you publish.
 - **Added (22 Dec): Kirtan at Haridev** (Sacinandana Swami, Govardhan, 6 November 2026, 59 min), from the
   Forest Fire Kirtans SoundCloud, with its picture of the Deity.
-- **8 more lecture videos are ready to go in.** Your YouTube sheet for the talks was last changed on
-  18 December and has 8 links the app doesn't have yet. Ask Claude to update the app from it. 50 rows
-  there are still marked "Check".
+- **Added (22 Dec): 7 more lecture videos** from your YouTube sheet for the talks, each checked by comparing the
+  words in the video with the talk's transcript.
+- **Two rows to correct in that sheet.** The Swiss Bhakti Retreat 3 talk (21 July 2026, Pillars 2) has the
+  video of the next talk, so it was left out of the app. Row 32 should be
+  https://www.youtube.com/watch?v=w2Lx7KjC4sU ("Part 2"), and row 31 (Swiss Bhakti Retreat 4, 23 July,
+  Pillars 3) should be https://www.youtube.com/watch?v=4RD8VjbApxg ("Part 3"). Correct them before the next
+  update from the sheet, or the wrong video goes in. 50 other rows are still marked "Check".
 - **Done (9 Dec): Japa Inspirations and Living Name now play inside the app.** All 55 (30 talks,
   25 meditations) are downloaded from SoundCloud into Kirtans/Japa and hosted with the kirtans,
   in the same order and with the same pictures. They play in the app's player (lock screen,
@@ -74,7 +78,7 @@ Tick items off (or delete them) as they're done.
 - **YouTube videos for talks: a helper fills in the sheet** (30 Oct). "Sacinandana Swami talks –
   YouTube links" in your Google Drive lists every English talk; paste a talk's YouTube link next to
   it (Kartik Inspirations and Above the Clouds are left out, as they're audio only). Share it with
-  your helper from Google Drive's Share button. 254 talks have a Video button in the app so far.
+  your helper from Google Drive's Share button. 261 talks have a Video button in the app so far.
 
 - **Places for 6 kirtans and years for 10.** They show none until we know them (list under "What I need
   from you").
