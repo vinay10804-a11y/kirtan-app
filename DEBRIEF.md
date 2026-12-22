@@ -148,6 +148,8 @@ The full running list is in [NOTES.md](NOTES.md).
 
 ## For a developer
 
+[STACK.md](STACK.md) has the stack and where the audio is stored on one page.
+
 - **The app** (`site/`): plain HTML, CSS and JavaScript with no framework, installable and offline-capable through
   `sw.js`. `app.js` draws every page.
 - **The server** (`worker/`): one Cloudflare Worker. It streams audio from an R2 bucket, runs accounts on a D1 database

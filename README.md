@@ -16,6 +16,7 @@ It works on phones and laptops, and recordings can be saved to play offline.
 | I want to… | Read |
 |---|---|
 | Understand the platform, or explain it to someone | [DEBRIEF.md](DEBRIEF.md) |
+| See the stack, and where the audio is stored | [STACK.md](STACK.md) |
 | Set it up on another laptop | [NEW-LAPTOP.md](NEW-LAPTOP.md) |
 | See what's left to do | [NOTES.md](NOTES.md) |
 | Change the code, and know why things are as they are | [CLAUDE.md](CLAUDE.md) |

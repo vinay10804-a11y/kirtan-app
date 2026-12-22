@@ -321,6 +321,8 @@ R2 bucket `kirtans` at `/stream/*`.
   is the front page pointing to it. This repo is public: no passwords, email addresses or personal details in either. When a
   figure or a decision in them changes (counts, storage, a new section), update them; screenshots are in
   `docs/screenshots` (phone size, light).
+- `STACK.md` (owner, 22 Dec 2026: the stack, and database or hotlinking, "in a shareble link"): a one-page answer in
+  the public repo. Update it if hosting or where audio plays from changes.
 - `NOTES.md` is the owner's running list of changes still to make and what is needed from them.
   Read it when they ask what's outstanding, and keep it current.
 
