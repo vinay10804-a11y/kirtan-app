@@ -1,62 +1,53 @@
-# Sacinandana Swami and Gour Krishna Kirtans
+# Sacinandana Swami kirtan platform
 
-A web app for kirtans, bhajans and guided japa that works on laptop and phone and can play recordings offline.
-It's hosted free on your own Cloudflare account.
+A web app for kirtans by Sacinandana Swami and Gour Krishna, guided japa, and Sacinandana Swami's lectures.
+It works on phones and laptops, and recordings can be saved to play offline.
 
-## First time (about 15 minutes)
+**Live site:** https://kirtans.kirtan-app.workers.dev
 
-1. **Install the tools** (skip any you already have). In Terminal:
-   ```
-   brew install node ffmpeg yt-dlp
-   ```
-   No Homebrew? Install it first from https://brew.sh.
-2. **Create a free Cloudflare account** at https://dash.cloudflare.com/sign-up.
-   Then open **R2 Object Storage** in the left menu and turn it on. It may ask for a card.
-   The free tier covers 10 GB, so a collection this size costs nothing.
-3. **Publish.** Put this folder next to your `Kirtans` folder (for example `~/Desktop/sns kirtan platform/kirtan-app`) and run:
-   ```
-   cd ~/Desktop/sns\ kirtan\ platform/kirtan-app
-   ./publish.sh
-   ```
-   The first time, a browser window opens: log in to Cloudflare and click **Allow**.
-   When it finishes, it prints your link, like `https://kirtans.<your-name>.workers.dev`.
+<p>
+<img src="docs/screenshots/home.jpg" width="200" alt="Home page">
+<img src="docs/screenshots/kirtans.jpg" width="200" alt="Kirtans list">
+<img src="docs/screenshots/player.jpg" width="200" alt="Player">
+</p>
 
-## Adding more later
+## Start here
 
-- **New kirtans:** drop them anywhere in the `Kirtans` folder and run `./publish.sh` again. Only new files are processed.
-- **Saving space:** once published, recordings stay online even if you delete them from your Mac, so you can
-  delete the `Kirtans` folder's contents and `kirtan-app/build`. Nothing else keeps the originals, so keep a copy
-  on an external drive if you want full quality later. To take a recording off the site, delete it from the folder and run
-  `./publish.sh --forget-missing` (this removes every recording that isn't in the folder).
-- **New guided japa sessions:** add the YouTube link to `tools/guided-japa.txt`, then run `./publish.sh`.
-  New tracks in the Japa Inspirations and Living Name SoundCloud sets are picked up automatically.
-- **Photos:** whatever is in the `photos of sns` folder (next to the project) shows on the home page.
-  Put a name in a photo's file name (e.g. `gour krishna.jpg`, `sns.jpg`) to use it as that person's picture.
-- **Japa:** the Guided Japa tab shows the YouTube videos; tapping one plays it in the app's own YouTube player. Japa Inspirations and Living Name meditations play from SoundCloud. Nothing is downloaded.
-  `./publish.sh --download` saves audio and MP4 copies to your Mac instead (about 1 GB per session at 720p).
-- **Spotify playlists:** add the link to `tools/spotify-playlists.txt`. New tracks download on the next `./publish.sh --download`.
-  Spotify audio is copy-protected, so each track is fetched from YouTube Music. Check that the odd rare one matched the right recording.
-- **Skip refreshing the Japa list** (faster): `./publish.sh --no-fetch`
+| I want to… | Read |
+|---|---|
+| Understand the platform, or explain it to someone | [DEBRIEF.md](DEBRIEF.md) |
+| Set it up on another laptop | [NEW-LAPTOP.md](NEW-LAPTOP.md) |
+| See what's left to do | [NOTES.md](NOTES.md) |
+| Change the code, and know why things are as they are | [CLAUDE.md](CLAUDE.md) |
 
-## How things are sorted
+## Adding things
 
-- `Kirtans/Japa/<collection>/…` → the **Japa** tab
-- Anything with "Sacinandana" in its path → **Sacinandana Swami**. Anything with "Gour", "Gaur" or "Radhanath" → **Gour Krishna**.
-  Only these two appear; anything else is skipped, and `./publish.sh` lists what it skipped.
-- A folder named "Bhajans" → **Bhajans**. Names containing "Hare Krishna" or "Maha Mantra" → **Mahamantra**
-- A year (e.g. 2019) anywhere in the path → filter by **Year**
-- A holy place (Vrindavan, Mayapur, Govardhan…) in the path, or the event folder name (e.g. `2024 Holy Name Retreat`) → filter by **Place**
+Put files in the folders beside this project, then run `./publish.sh` (or ask Claude to publish).
 
-If something lands in the wrong place, the rules live in `tools/classify.mjs`.
+- **Kirtans:** in `Kirtans/Sacinandana Swami` or `Kirtans/Gour Krishna`, named
+  `<Artist> | <Title> | <Place> | <dd-mm-yyyy>`. Only new files are processed. Don't rename or move one that's
+  already published, or it's treated as new.
+- **Titles, places, years, pictures:** in `Kirtans list.xlsx`. Save it and close Excel before publishing.
+- **Kirtan videos:** paste the link into the Google Sheet "Kirtans – YouTube links".
+- **Guided japa:** add the YouTube link to `tools/guided-japa.txt`.
+- **Japa Inspirations and Living Name:** nothing to do. New ones on SoundCloud are fetched when you publish.
+- **Lectures:** nothing to do. New ones appear within about 6 hours of reaching the Saranagati Library.
 
-## On your phone
+`./publish.sh --no-fetch` is quicker, and skips looking for new japa recordings. Published recordings stay online
+even when the originals are deleted; `./publish.sh --forget-missing` removes every recording that isn't in the folder.
 
-Open the link in Safari (iPhone) or Chrome (Android), then **Share → Add to Home Screen**.
-It then opens like an app, keeps playing with the screen locked, and keeps your saved recordings.
+## How kirtans are sorted
 
-## Working in the cloud (no Mac)
+- "Sacinandana" in the path → **Sacinandana Swami**. "Gour", "Gaur" or "Radhanath" → **Gour Krishna**. Anything else
+  is skipped, and publishing lists what it skipped.
+- A `Bhajans` folder, or a known song's name → **Bhajans**. Everything else → **Mahamantra**.
+- A year or date in the name → **Year**. A holy place or temple in the name → **Place**.
+- `Kirtans/Japa/<collection>/` → the **Japa** section.
 
-The original recordings can live in the Cloudflare R2 bucket `kirtans-source` instead of on the Mac
-(upload the `Kirtans` folder with Cyberduck or the dashboard, keeping its folders). A cloud session
-with `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` set can then build and publish; the steps are in `CLAUDE.md`.
+The rules are in `tools/classify.mjs`.
+
+## What isn't in this repository
+
+This repository is public. The pictures and spreadsheets (`sns-kirtan-originals`) and the lecture transcripts
+(`lecture-transcripts`) are in private ones. Passwords, keys, people's accounts and the audio aren't on GitHub at
+all; [DEBRIEF.md](DEBRIEF.md#where-everything-is-kept) says where each is kept.

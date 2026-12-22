@@ -21,7 +21,8 @@ R2 bucket `kirtans` at `/stream/*`.
   `upload.mjs` (to R2), `fetch-japa.sh` + `videos.mjs` (YouTube/SoundCloud japa),
   `fetch-spotify.sh`, `photos.mjs`, `pull-source.mjs` (originals from R2 → `source/`).
 - `publish.sh`: the full pipeline on a Mac.
-- Beside the project (in ~/Desktop/SNS Kirtan Platform): `Kirtans/` (originals; never move or rename a
+- Beside the project (the "SNS Kirtan Platform" folder, in ~/Desktop/KC since Dec 2026; the scripts find it from
+  where they are, so it can move): `Kirtans/` (originals; never move or rename a
   published one, its id comes from its path), `Kirtans list.xlsx`, `Thumbnails/` (SNS, GK, Bhajans,
   Adjusted, Japa; numbered covers like `168.jpg` loose at its top), `Photos of SNS/`, and "READ ME -
   what's in this folder.txt" for the owner. Keep these names: the tools find things by them.
@@ -303,6 +304,12 @@ R2 bucket `kirtans` at `/stream/*`.
   lighter than `--ink-2`), and `site/_headers` (Cloudflare serves it with every static file, never as a
   file): frame-ancestors 'self' / X-Frame-Options, nosniff, Referrer-Policy. Don't add a full CSP without
   testing the YouTube, SoundCloud and kksongs frames.
+- `DEBRIEF.md` (owner, 22 Dec 2026: "have everything related to this website saved onto GitHub, and imagine I'm
+  going to give a debrief to someone about the platform"): the plain-English explanation of the platform, first
+  a one-minute version, then sections, how it works, where everything is kept, costs and what's open. README.md
+  is the front page pointing to it. This repo is public: no passwords, email addresses or personal details in either. When a
+  figure or a decision in them changes (counts, storage, a new section), update them; screenshots are in
+  `docs/screenshots` (phone size, light).
 - `NOTES.md` is the owner's running list of changes still to make and what is needed from them.
   Read it when they ask what's outstanding, and keep it current.
 
@@ -352,7 +359,9 @@ change can only re-encode files whose originals are on the Mac (others are kept 
 Owner: "make sure all of this project is accessible from a different laptop … put it into GitHub".
 `NEW-LAPTOP.md` is the guide. Three GitHub repositories: this one (public), `lecture-transcripts`
 (private) and `sns-kirtan-originals` (private: Thumbnails, Photos of SNS, Kirtans list.xlsx and the
-READ ME, which live loose in "SNS Kirtan Platform"). The Desktop syncs to iCloud, which breaks `.git`
+READ ME, which live loose in "SNS Kirtan Platform", and since 22 Dec 2026 a copy of the two Google Drive
+YouTube-link sheets, which `save` writes straight into git under `Google Drive sheets/` so the folder has no
+second copy to edit by mistake). The Desktop syncs to iCloud, which breaks `.git`
 folders, so the originals' git data is in `../originals-git.nosync` with that folder as its work
 tree and a whitelist in its `info/exclude` (`.pdf` left out: the owner keeps a personal one in
 Thumbnails). `tools/originals.sh save` (run at the end of every publish, never stopping it) and

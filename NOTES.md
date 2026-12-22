@@ -5,6 +5,15 @@ Tick items off (or delete them) as they're done.
 
 ## Changes still to make
 
+- **New (22 Dec): a debrief for explaining the platform to someone.** DEBRIEF.md, on the front page of the
+  GitHub repository: a one-minute version to say out loud, then how it works, where everything is kept,
+  costs, and what's still open. It's public, so it holds no passwords. The two YouTube-link sheets in
+  your Google Drive are now copied to the private GitHub backup each time you publish.
+- **Added (22 Dec): Kirtan at Haridev** (Sacinandana Swami, Govardhan, 6 November 2026, 59 min), from the
+  Forest Fire Kirtans SoundCloud, with its picture of the Deity.
+- **8 more lecture videos are ready to go in.** Your YouTube sheet for the talks was last changed on
+  18 December and has 8 links the app doesn't have yet. Ask Claude to update the app from it. 50 rows
+  there are still marked "Check".
 - **Done (9 Dec): Japa Inspirations and Living Name now play inside the app.** All 55 (30 talks,
   25 meditations) are downloaded from SoundCloud into Kirtans/Japa and hosted with the kirtans,
   in the same order and with the same pictures. They play in the app's player (lock screen,
@@ -65,11 +74,10 @@ Tick items off (or delete them) as they're done.
 - **YouTube videos for talks: a helper fills in the sheet** (30 Oct). "Sacinandana Swami talks –
   YouTube links" in your Google Drive lists every English talk; paste a talk's YouTube link next to
   it (Kartik Inspirations and Above the Clouds are left out, as they're audio only). Share it with
-  your helper from Google Drive's Share button. When it's done, tell Claude: the app is updated from
-  it, and talks with a link get a Video button. Until then, 34 talks have one.
+  your helper from Google Drive's Share button. 254 talks have a Video button in the app so far.
 
-- **Places for 42 kirtans.** They show no place until we know where they were recorded
-  (list under "What I need from you").
+- **Places for 6 kirtans and years for 10.** They show none until we know them (list under "What I need
+  from you").
 - **Thumbnails and details: use "Kirtans list.xlsx"** in the SNS Kirtan Platform folder (built
   22 Oct). Put a picture in the Thumbnails folder named after the kirtan's number (e.g. `12.jpg`),
   or type its file name in the Thumbnail column. Places, titles, types and years can be typed in
@@ -78,13 +86,11 @@ Tick items off (or delete them) as they're done.
   page in a panel inside the app (it needs internet, and looks like the KKSongs site). To show the
   words in the app's own style and offline instead, add `verses` to the song in `site/lyrics.json`,
   using only text we have permission to use (e.g. your own songbook).
-- **Four bhajans have no lyrics page yet** and still use a web search: He Govinda, He Gopal
-  (kksongs has three different songs with this name), Gauranga Karuna Koro, Radharaman Kaho,
-  and Sakhi He (Smita Krsna).
-- **Japa plays from YouTube and SoundCloud** (chosen 19 Oct 2026; Japa Inspirations moved to
-  SoundCloud on 22 Oct). Downside: it stops when the
-  phone screen locks or you leave the Japa page, there's no offline listening, and YouTube may show
-  ads. If that gets annoying, switch to audio-only copies on Cloudflare (about 0.5 GB, free tier).
+- **Six bhajans have no lyrics page yet** and still use a web search: He Govinda, He Gopal (kksongs has three
+  different songs with this name), Gauranga Karuna Koro, Radharaman Kaho, Sakhi He (Smita Krsna), Radha
+  Govinda Radhe, and Radhe Govinda (Mantra Lounge).
+- **Guided Japa plays from YouTube** (chosen 19 Oct 2026). It stops when the phone locks, can't be saved
+  offline, and YouTube may show ads. The rest of the Japa section plays in the app itself.
 - **Manu Tune removed** (25 Oct, at your request): off the website and the Excel list; the recording is
   in the Trash ("Removed kirtans (25 Oct 2026)") if you want it back.
 - **Check three kirtan types.** KKS Tune, Adhivas and Meditation on Krsna's Arrival are
@@ -101,19 +107,14 @@ Tick items off (or delete them) as they're done.
   the app clears the old copies by itself).
 - **Spotify-style ideas not built yet** (say which you'd like): drag to reorder playlists (today it's
   Move up/down in the ⋯ menu); suggestions based on what you listen to most; a sleep-timer fade-out.
-- **Optional tidy-up on Cloudflare:** the older audio copies (`media/` folder in the kirtans bucket,
-  about 3.5 GB) are no longer used. Still free (about 7 GB of 10 GB), but removing them leaves room
-  for more kirtans. Ask Claude to walk you through it.
 - **Accounts: done** (22 Oct). People can sign in under Library to keep favourites and playlists on all
   their devices. If someone forgets their password, ask Claude to "reset the password for <their
   email>": you'll get a temporary password to pass on, and they change it in the app.
 - **Spotify playlist not included.** The site is public and those albums are commercial releases.
   Consider making the site login-only (Cloudflare Access) before adding them.
-- **Smaller audio: done.** All kirtans are AAC 96 kbps (3.5 GB online instead of 4.9 GB), inside
-  Cloudflare's free 10 GB. Publishing keeps every recording that's already online, so local copies can
-  be deleted (see "Safe to delete" below).
-- **No backup of the originals** (your choice). The app's versions are the only copy once you delete
-  your local files. Keep the Kirtans folder on an external drive if you ever want full quality again.
+- **Smaller audio: done.** All kirtans are AAC 96 kbps. Cloudflare holds 5.8 GB of the free 10 GB (22 Dec).
+- **The original recordings** (over 8 GB) are on your Mac and synced to iCloud, not on GitHub (too big) or
+  Cloudflare. The app doesn't need them; they matter only if you want full quality again.
 
 - **46 kirtans added from your "Kirtans for app" Google Sheet** (23 Oct): 24 Sacinandana Swami
   (incl. Kirtan Mela Mayapur 2012, 2013 and 2015 from ISKCON Desire Tree) and 22 Gour Krishna (incl. the
@@ -124,66 +125,37 @@ Tick items off (or delete them) as they're done.
   Immersion May 2025 = New Vrindaban (its artwork says "The Holy Name Experience, New Vrindaban");
   "SPH" = Srila Prabhupada's House, Vrindavan; Brunel 24h = London; "Jay Krsna Mellows 2015" = Radhadesh
   Mellows; Lila Kirtan = Pandava Sena Mentorship Trip, Feb 2024; Leicester 2014 = Leicester Kirtan Fest.
-- **Cloudflare storage is about 8.4 GB of the free 10 GB** after adding these. Before adding many more,
-  remove the unused older audio copies (`media/` folder, about 3.5 GB). Ask Claude to walk you through it.
-
 - **9 more kirtans added** (24 Oct, from the "Kirtans for app" sheet, YouTube): Kirtan Rasa Dubai 2022
   and 2025 and London Mellows 2026, for Sacinandana Swami (5) and Gour Krishna (4). In the Kirtans
   folder and Kirtans list.xlsx (numbers 156–164).
-- **Covers:** every Sacinandana Swami kirtan now has a photo. **Gour Krishna has only 5 photos**, each
-  used on 3 kirtans (your limit), so **62 Gour Krishna kirtans still show "GK"**. Put about 20 more
-  Gour Krishna photos in Thumbnails/GK and ask Claude to publish; they're given out automatically.
-  To swap a picture you don't like, delete it in the Picture column of Kirtans list.xlsx (or type
-  another file name in its Thumbnail cell), save, close Excel and publish.
+- **Covers:** every kirtan has a picture. To swap one you don't like, delete it in the Picture column of
+  Kirtans list.xlsx (or type another file name in its Thumbnail cell), save, close Excel and publish.
 
 - **Lectures (25 Oct):** its own section in the app (menu → Lectures, and a card on Home), locked with the
   password in "Lectures password.txt" (in the SNS Kirtan Platform folder). 6,913 of Sacinandana Swami's
   lectures from the Saranagati Library, playing straight from there in the app's player. Decide whether to
   keep it; if it goes public, ask SacinandanaSwami.com first (their site says the content is copyright).
-  Tell Claude what the place codes mean (GD, RD, V, GB, B, HD, VA, Z, …) to show places.
 
 ## Your SNS Kirtan Platform folder
 
-Tidied on 24 Oct: "READ ME - what's in this folder.txt" at the top explains each folder. Old test
-clips, an empty Guided Japa folder, a broken "kirtan-app 2" copy and about 8 GB of old audio copies
-went to the Trash ("SNS Kirtan Platform clean-up (24 Oct 2026)"); empty the Trash to free 7.8 GB.
-
-If you need more space later: once a kirtan is published it stays on the website, so the recordings
-in `Kirtans` and the 5 GB of compressed copies in `kirtan-app/build/audio` could move to an external
-drive. Keep the folder names as they are; the app finds things by them.
+It's in Desktop › KC. "READ ME - what's in this folder.txt" at the top explains each folder. Last tidied on
+9 Dec. Keep the folder names as they are; the app finds things by them.
 
 ## What I need from you
 
-1. **Where each of these was recorded** (e.g. "Holy Name Immersion = Radhadesh"):
-   - Sacinandana Swami: Govinda Kund · Swiss Church (2025); He Govinda, He Gopal; Holy Name
-     Immersion; Holy Name Retreat · Govinda Kund; Jaya Jaya Radhe Jaya Jaya Shyam; Mantra Lounge ·
-     Govinda Kund; Ter Kadamba (2023); The Cure for the Mind · Gauranga Karuna Koro.
-   - Gour Krishna: Abhishek Kirtan, Narasimha Caturdasi (2024); Adhivas (2025); Are Bhai Nitai Amar
-     Doyara Avadhi; Bhakti Retreat (2024); Emona Durmati; Guruvastakam with Manu (2026); Holy Name
-     Immersion; Holy Name Immersion 8hr Kirtan (2025); Holy Name Immersion Day 4 (2025); Holy Name
-     Immersion Evening Kirtan (2025); Holy Name Immersion Retreat (2023); Janmashtami (2024);
-     Janmashtami Midnight Kirtan (2025); Jaya Radha Madhava; Kevalastakam (2023); KKS Tune;
-     Meditation on Krsna's Arrival, Janmastami (2023); Mentorship (2025); Mentorship Kirtan #1
-     and #2 (2022); Narashimadev Prayers; Nityananda Trayodashi (2025); Prabhupada's Room (2025);
-     Radharaman Kaho; Radhe Govinda · Mantra Lounge (2025); Rama Navami (2026); Sanga Mela;
-     Siksastakam Parts 1 and 2; Sakhi He Bhajan (Smita Krsna); Sri Krishna Caitanya Prabhu Doya
-     Koro; Srila Prabhupada's House; The Mood of Longing (2022).
-   - Added 23 Oct, place and/or year unknown: Sacinandana Swami: Lila Kirtan · Mentorship Trip (2024);
-     Gaura Meditation & Kirtan Parts 1 and 2 (Holy Name Immersion, May 2023); Kirtan Mela Germany 5
-     (2011). Gour Krishna: Aindra Prabhu Appearance Day (2014); Sena Getaway Retreat, Germany (2016);
-     Birmingham 24 Hour Kirtan · Night Shift (year?); Brunel 24 Hour Kirtan (year?); Hare Krishna Kirtan
-     with Arjun Raja; Kirtan at Audarya's House Programme; Kirtan at Radhadesh (year?); Saturday Kirtan;
-     Sunday Kirtan.
+1. **Where these 6 were recorded:** Sacinandana Swami: Holy Name Retreat · Govinda Kund; Kirtan Mela Germany 5
+   (2011). Gour Krishna: Damodarastakam · Radhika Das' Sanga at OmNom; Jaya Radha Madhava; Narashimadev
+   Prayers; Smita Krsna · Sakhi He Bhajan.
+   **And the year of these 10,** all Gour Krishna: Hare Krishna Kirtan (with Arjun Raja); Birmingham 24 Hour
+   Kirtan · Night Shift; Brunel 24 Hour Kirtan; Jaya Radha Madhava; Kirtan at Audarya's House Programme;
+   Kirtan at Radhadesh; Narashimadev Prayers; New Vrindavan; Saturday Kirtan; Sunday Kirtan.
+   You can type them straight into Kirtans list.xlsx.
 2. **Track images**, whenever they're ready.
-3. **The four bhajans without a lyrics page:** which "He Govinda, He Gopal" it is, and a page for
+3. **The six bhajans without a lyrics page:** which "He Govinda, He Gopal" it is, and a page for
    the others if you know one.
 4. **Bhajan or Mahamantra?** for the three kirtans listed above.
 5. **Lyrics text you're happy to have in the app** (for example from your own songbook), if you
    want the words shown inside the app rather than linked.
 6. **One-time on your iPhone:** delete the old home-screen shortcut, then in Safari open the site,
    tap Share → Add to Home Screen, so the new icon is picked up.
-7. **Disciple meetings: the library's login, put in Cloudflare by you** (1 Nov 2026). In the Cloudflare
-   dashboard: Workers & Pages → kirtans → Settings → Variables and Secrets → Add. Type: Secret, name
-   `DM_LOGIN`, value: the library user name, a colon, then the password (no spaces). Until then the
-   Disciple meetings tab doesn't show. The section's password is the same as the library's.
-8. **Place names for these codes**, if you know them: BG, MV, NYNK, RC, SCR, SF, TB, ZA, ZH.
+7. **Place names for these codes**, if you know them: BG, MV, NYNK, RC, SCR, SF, TB, ZA, ZH.
