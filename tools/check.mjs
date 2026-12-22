@@ -122,6 +122,9 @@ const checks = [
     read('wrangler.jsonc').includes('"crons"') && read('worker/index.js').includes('checkRecentLectures(env)') && read('worker/lectures.js').includes("'lectures/recent.json'")
     && app.includes("const LECT_RECENT = '/api/lectures/recent'") && app.includes('function mergeRecent()')
     && read('tools/lectures.mjs').includes("from './lecture-parse.mjs'") && read('worker/recent-lectures.js').includes("from '../tools/lecture-parse.mjs'")],
+  ['Debrief on GitHub (22 Dec): README points to DEBRIEF.md, neither holds an email address, and the backup includes the two YouTube-link sheets',
+    read('README.md').includes('](DEBRIEF.md)') && !/[\w.-]+@[\w-]+\.\w/.test(read('README.md') + read('DEBRIEF.md'))
+    && read('tools/originals.sh').includes('COPIES="Google Drive sheets"')],
   ['Another laptop (16 Nov 2026): NEW-LAPTOP.md, and publish backs up the originals to the private repo without ever stopping a publish; the personal PDF stays out',
     read('NEW-LAPTOP.md').includes('sns-kirtan-originals') && read('publish.sh').includes('tools/originals.sh save ||')
     && read('tools/originals.sh').includes('*.pdf') && read('tools/originals.sh').includes('ls-files -z --deleted')],
