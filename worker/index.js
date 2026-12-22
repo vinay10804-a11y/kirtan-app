@@ -4,6 +4,7 @@
 // preview for WhatsApp and the like). Everything else is a static asset.
 // /stream/ holds the current, volume-levelled AAC files; /media/ and /audio/ older ones.
 import { api } from './api.js';
+import { tidyUp } from './guesses.js';
 import { lectures } from './lectures.js';
 import { checkRecentLectures } from './recent-lectures.js';
 import { sharePage } from './share.js';
@@ -13,6 +14,7 @@ export default {
   // Every 6 hours (wrangler.jsonc "triggers"): new lectures from the library, without the Mac.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(checkRecentLectures(env).then(r => console.log('Recent lectures', JSON.stringify(r))));
+    ctx.waitUntil(tidyUp(env));
   },
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -50,8 +52,20 @@ async function serveAudio(request, env, key) {
   }
 
   const hasRange = request.headers.has('range');
-  const obj = await env.AUDIO.get(key, hasRange ? { range: request.headers } : undefined);
+  // Asked for a part past the end of the file, R2 throws, which reached the player as a server error
+  // (audit, 22 Dec 2026). The proper answer is 416 with the file's real size.
+  const from = Number(/^bytes=(\d+)-/.exec(request.headers.get('range') || '')?.[1] ?? 0);
+  const pastTheEnd = size => new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  let obj;
+  try {
+    obj = await env.AUDIO.get(key, hasRange ? { range: request.headers } : undefined);
+  } catch (err) {
+    const head = from > 0 && await env.AUDIO.head(key);
+    if (head && from >= head.size) return pastTheEnd(head.size);
+    throw err;
+  }
   if (!obj) return new Response('Not found', { status: 404 });
+  if (from > 0 && from >= obj.size) return pastTheEnd(obj.size);
 
   obj.writeHttpMetadata(headers);
   if (!headers.has('Content-Type')) headers.set('Content-Type', 'audio/mpeg');

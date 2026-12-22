@@ -5,6 +5,16 @@ Tick items off (or delete them) as they're done.
 
 ## Changes still to make
 
+- **For you to do: check who can open your Google Sheets.** In Google Drive, right-click each YouTube-links sheet ›
+  Share, and keep it to yourself and your helper (General access: Restricted).
+- **Audit: done (22 Dec).** Every recording, picture, YouTube video (334) and lyrics page works, and every page
+  looks right on a phone and a laptop. Fixed:
+  - New lectures would have stopped appearing on 1 January, until the library made its 2027 folder.
+  - Search now forgives spellings for kirtans too: "Sachinandana" found nothing before, and now finds all 119.
+  - A shared kirtan link could open as a blank page on a slow connection.
+  - A picture chosen for a playlist now shows on your other devices, and very large libraries sync properly.
+  - Wrong Lectures passwords are limited to 30 tries in 15 minutes.
+  - The lecture transcripts, stopped since 9 December, are running again.
 - **New (22 Dec): a debrief for explaining the platform to someone.** DEBRIEF.md, on the front page of the
   GitHub repository: a one-minute version to say out loud, then how it works, where everything is kept,
   costs, and what's still open. It's public, so it holds no passwords. The two YouTube-link sheets in

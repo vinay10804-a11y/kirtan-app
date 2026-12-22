@@ -41,7 +41,15 @@ export async function sharePage(request, env, url) {
   <meta property="og:url" content="${esc(url.href)}">
   <meta name="twitter:card" content="summary">`;
   const html = index
-    .replace('<head>', `<head>\n  ${tags}`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(t ? [title, by].filter(Boolean).join(' · ') : site)}</title>`);
-  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } });
+    .replace('<head>', () => `<head>\n  ${tags}`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(t ? [title, by].filter(Boolean).join(' · ') : site)}</title>`);
+  // The same protections as every other page (site/_headers only covers files, not pages made here).
+  return new Response(html, { headers: {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-cache',
+    'Content-Security-Policy': "frame-ancestors 'self'",
+    'X-Frame-Options': 'SAMEORIGIN',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  } });
 }

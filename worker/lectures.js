@@ -23,6 +23,8 @@
 //   GET  /api/lectures/dm          → the list of disciple meetings, or 401
 //   GET  /dm-audio/<path in the library's dm/ folder> → a recording, fetched with the login
 
+import { TOO_MANY, guessKey, tooManyGuesses, wrongGuess } from './guesses.js';
+
 const COOKIE = 'lectures';
 const LIBRARY = 'https://www.saranagati-library.net/';
 const enc = new TextEncoder();
@@ -39,8 +41,8 @@ async function sign(secret, label) {
 }
 const pass = env => sign(env.LECTURES_PASSWORD, 'kirtan-app lectures v1');
 // The library login, "<user>:<password>", forgiving how it was typed into the dashboard (owner,
-// 2 Nov 2026): spaces or a line break around it, or the user name typed twice ("gurudas:gurudas:…",
-// when the box already held "gurudas:").
+// 2 Nov 2026): spaces or a line break around it, or the user name typed twice ("<user>:<user>:…",
+// when the box already held "<user>:").
 function dmLogin(env) {
   const login = (env.DM_LOGIN || '').trim();
   const at = login.indexOf(':');
@@ -67,8 +69,11 @@ export async function lectures(request, env, url) {
   const good = await pass(env);
 
   if (url.pathname === '/api/lectures/login' && request.method === 'POST') {
+    const from = await guessKey(request, 'lectures', label => sign(env.LECTURES_PASSWORD, label));
+    if (await tooManyGuesses(env, from)) return json({ error: TOO_MANY }, 429);
     const { password } = await request.json().catch(() => ({}));
     if (typeof password !== 'string' || !same(password.trim().toLowerCase(), env.LECTURES_PASSWORD.toLowerCase())) {
+      await wrongGuess(env, from);
       await new Promise(r => setTimeout(r, 700)); // slows down guessing
       return json({ error: 'That password isn’t right' }, 401);
     }
@@ -122,8 +127,11 @@ async function meetings(request, env, url) {
   const good = await sign(dmPassword(env), 'kirtan-app disciple meetings v1');
 
   if (url.pathname === '/api/lectures/dm/login' && request.method === 'POST') {
+    const from = await guessKey(request, 'dm', label => sign(dmPassword(env), label));
+    if (await tooManyGuesses(env, from)) return json({ error: TOO_MANY }, 429);
     const { password } = await request.json().catch(() => ({}));
     if (typeof password !== 'string' || !same(password.trim().toLowerCase(), dmPassword(env).toLowerCase())) {
+      await wrongGuess(env, from);
       await new Promise(r => setTimeout(r, 700)); // slows down guessing
       return json({ error: 'That password isn’t right' }, 401);
     }
