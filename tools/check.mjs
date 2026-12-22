@@ -125,6 +125,13 @@ const checks = [
   ['Debrief on GitHub (22 Dec): README points to DEBRIEF.md, neither holds an email address, and the backup includes the two YouTube-link sheets',
     read('README.md').includes('](DEBRIEF.md)') && !/[\w.-]+@[\w-]+\.\w/.test(read('README.md') + read('DEBRIEF.md'))
     && read('tools/originals.sh').includes('COPIES="Google Drive sheets"')],
+  // Audit, 22 Dec 2026.
+  ['The lecture check survives New Year: no folder yet for the new year counts as empty, last year stays from February', read('worker/recent-lectures.js').includes('mayBeMissing && res.status === 404') && read('worker/recent-lectures.js').includes('if (!years.includes(year - 1))')],
+  ['Shared links are protected like other pages, and open on a slow connection', read('worker/share.js').includes("frame-ancestors 'self'") && read('site/sw.js').includes('<base href="/">')],
+  ['Playlist covers sync; the newest positions are kept; big libraries sync', read('site/library.js').includes('{ cover: v.cover }') && read('site/library.js').includes('newest(lib?.positions') && app.includes('p.cover && { cover: p.cover }') && app.includes('sent.length < 50000')],
+  ['Kirtan search forgives spellings (Sachinandana, Gour Krsna) and never finds fewer than the plain search', app.includes('function kirtanMatch') && app.includes('all(plain, norm(text)) || all(loose, kirtanNorm(text))')],
+  ['Wrong Lectures passwords are limited', read('worker/lectures.js').split('tooManyGuesses(env, from)').length === 3],
+  ['Nothing private in the public files: no email address, Google Drive id or library user name', !/[\w.-]+@(?!example\.)[a-z][\w-]*\.(?:de|com|net|org|co)\b|Drive id [\w-]{20}|docs\.google\.com\/\S*\/d\//i.test(['CLAUDE.md', 'NOTES.md', 'NEW-LAPTOP.md', 'DEBRIEF.md', 'README.md', 'PLAN-control-centre.md', 'worker/lectures.js'].map(read).join('\n').replaceAll('noreply@anthropic.com', ''))],
   ['Another laptop (16 Nov 2026): NEW-LAPTOP.md, and publish backs up the originals to the private repo without ever stopping a publish; the personal PDF stays out',
     read('NEW-LAPTOP.md').includes('sns-kirtan-originals') && read('publish.sh').includes('tools/originals.sh save ||')
     && read('tools/originals.sh').includes('*.pdf') && read('tools/originals.sh').includes('ls-files -z --deleted')],

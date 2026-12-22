@@ -4,7 +4,7 @@
 // A slow or dead connection (e.g. on the Underground) falls back to the saved
 // copies after a few seconds instead of leaving the app blank.
 
-const VERSION = '663b840c35';
+const VERSION = '0e5c23246b';
 const SHELL_CACHE = `shell-${VERSION}`;
 const AUDIO_CACHE = 'kirtan-audio';
 const RUNTIME_CACHE = 'runtime';
@@ -100,7 +100,12 @@ async function openPage(event, url) {
     return await quickly(network, 3000);
   } catch {
     const cached = await caches.match('./');
-    return cached ? unredirected(cached) : Response.error();
+    if (!cached) return Response.error();
+    if (url.pathname === '/') return unredirected(cached);
+    // A shared kirtan's address (/k/<id>): the page names its files from the top of the site, so say so
+    // (as worker/share.js does). Without it the app opened blank when the connection was slow (22 Dec 2026).
+    const html = (await cached.text()).replace('<head>', '<head>\n  <base href="/">');
+    return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   }
 }
 

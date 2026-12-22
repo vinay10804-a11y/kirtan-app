@@ -95,6 +95,7 @@ export async function api(request, env, url) {
   }
 
   if (route === 'login') {
+    if (!EMAIL.test(email) || email.length > 200) return fail(401, 'That email and password don’t match an account.');
     const now = Date.now();
     const tries = await env.DB.prepare('SELECT failures, first_at FROM login_attempts WHERE email = ?').bind(email).first();
     if (tries && tries.failures >= LOCK_FAILURES && now - tries.first_at < LOCK_MS) {

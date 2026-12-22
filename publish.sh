@@ -16,7 +16,7 @@ FETCH=1
 DOWNLOAD=0
 BUILD_FLAGS=()
 # Recordings live in a "Kirtans" folder beside this project
-# (e.g. ~/Desktop/sns kirtan platform/Kirtans); ~/Desktop/KC/Kirtans is the older location.
+# ("SNS Kirtan Platform/Kirtans"); ~/Desktop/KC/Kirtans is the older location.
 SRC="$(cd .. && pwd)/Kirtans"
 [ -d "$SRC" ] || SRC="$HOME/Desktop/KC/Kirtans"
 for arg in "$@"; do

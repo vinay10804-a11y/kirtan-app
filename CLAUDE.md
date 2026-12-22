@@ -304,6 +304,17 @@ R2 bucket `kirtans` at `/stream/*`.
   lighter than `--ink-2`), and `site/_headers` (Cloudflare serves it with every static file, never as a
   file): frame-ancestors 'self' / X-Frame-Options, nosniff, Referrer-Policy. Don't add a full CSP without
   testing the YouTube, SoundCloud and kksongs frames.
+- Audit (owner, 22 Dec 2026: "do an audit or the platform and try to fix any issues"): every recording and cover,
+  334 YouTube videos and 14 lyrics pages checked live; 90 pages at phone size, main pages at laptop size in dark.
+  Fixed: the lecture check failed from 1 January until the library made the new year's folder; `/k/<id>` pages
+  lacked the headers in `site/_headers` (Cloudflare adds those only to files; share.js sets its own); a shared
+  link on a slow or dead connection opened blank (sw.js `openPage` adds `<base href="/">`); chosen playlist
+  covers never synced (`cover` in site/library.js; on a tie the copy with a cover wins, as older versions send
+  none); over 500 positions the newest were dropped, not the oldest (`newest`); a library over 64 KB couldn't
+  sync (`keepalive` limit); kirtan search now forgives spellings (`kirtanMatch`: plain match or `kirtanNorm`);
+  a Range past the end gives 416, not 500; wrong Lectures passwords are limited to 30 per 15 minutes per
+  address (worker/guesses.js, HMAC of the address in `login_attempts`), and the cron clears counts older
+  than a day and expired sessions.
 - `DEBRIEF.md` (owner, 22 Dec 2026: "have everything related to this website saved onto GitHub, and imagine I'm
   going to give a debrief to someone about the platform"): the plain-English explanation of the platform, first
   a one-minute version, then sections, how it works, where everything is kept, costs and what's open. README.md
@@ -315,7 +326,7 @@ R2 bucket `kirtans` at `/stream/*`.
 
 ## First run on the owner's Mac (the chosen path)
 The owner is not technical: explain in plain English, one step at a time, and do the work yourself.
-1. Everything lives in `~/Desktop/sns kirtan platform/`: the recordings folder (expected name `Kirtans`;
+1. Everything lives in the "SNS Kirtan Platform" folder (in ~/Desktop/KC since Dec 2026): the recordings folder (expected name `Kirtans`;
    check the real name), the `photos of sns` folder, and this project as `kirtan-app`. The scripts default
    to a `Kirtans` folder beside the project; pass the path explicitly if it's named differently.
 2. Install what's missing with Homebrew (`node ffmpeg yt-dlp`, plus `pipx install spotdl`).
@@ -399,11 +410,11 @@ is played, are kept in the `kirtan-art` cache (`keepArt` in app.js); a picture t
 to the initials tile.
 
 ## The owner's kirtan list (Excel) and thumbnails (22 Oct 2026)
-`~/Desktop/SNS Kirtan Platform/Kirtans list.xlsx` (outside the repo) lists every kirtan with a stable
+`../Kirtans list.xlsx` (beside the project, outside the repo) lists every kirtan with a stable
 number (`no` in the catalog), a picture preview, and editable Kirtan / Artist / Type / Year / Place /
 Thumbnail / Show in app columns; the ID column links rows to recordings. `tools/sheet.mjs` runs inside
 the build: `applySheet` reads the sheet (edits are stored as `over` on each catalog entry, so they
-survive without the sheet), makes thumbnails from `~/Desktop/SNS Kirtan Platform/Thumbnails` (a file
+survive without the sheet), makes thumbnails from `../Thumbnails` (a file
 named after the number, e.g. `12.jpg`, or the name typed in the Thumbnail cell) into
 `site/covers/u-<id>-<hash>.jpg`, and `writeSheet` rewrites the sheet, adding new kirtans at the end.
 Clearing a Thumbnail cell returns the recording's own art (`ownCover`). "Show in app: No" sets
@@ -502,7 +513,8 @@ Audit (owner: "run smoothly and be as good as possible", 25 Oct 2026):
   and five lectures were missed until 16 Nov (owner: "the lectures aren't updating … create a
   remote daily scrub"). So Cloudflare checks too, with no Mac: a cron (wrangler.jsonc, every 6 h at
   :17) runs worker/recent-lectures.js, which reads the library's home page and this year's folder
-  (last year's too in January) into R2 `lectures/recent.json` (about 130 lectures, lengths read 15
+  (last year's too in January; a new year's folder that isn't there yet counts as empty, and from February
+  last year's lectures stay in the list) into R2 `lectures/recent.json` (about 130 lectures, lengths read 15
   per run). The app fetches it at `/api/lectures/recent` after the full list and adds lectures the
   full list doesn't have (`mergeRecent`); the full list's copy wins once the Mac adds it. The 2 MB
   full list is never read in the Worker (the free plan's CPU limit). File-name parsing and lengths
@@ -531,7 +543,8 @@ Audit (owner: "run smoothly and be as good as possible", 25 Oct 2026):
   attached", and Kartik Inspirations and Above the Clouds are only audio on YouTube (no Video button:
   `AUDIO_ONLY`). He asked for a first attempt at every link, with unsure ones marked "check".
   `--make-sheet <xlsx>` writes "Sacinandana Swami talks – YouTube links.xlsx" into the owner's synced
-  Google Drive (My Drive, account vinodagovinda@goloka-dhama.de; Drive id 1ojmBwOCnODUQcaqTrpbSPfRboWnTbAQr):
+  Google Drive (My Drive; the shortcut beside the project leads to it. never write the account, the
+  sheet's address or its Drive id here, as this repo is public):
   a Read me, every English talk (YouTube link, Check, the matched video's title, Notes, Talk ID) and
   every channel video with a "Linked to" formula. `firstAttempt()` matches videos to talks (title words
   incl. verse, numbers, place, date gap, length; guests and kirtan videos kept apart), and
@@ -567,7 +580,7 @@ lectures | Disciple meetings", `lectTab()`; each tab keeps its own search and me
 = "<library user>:<password>" (the owner sets it in the Cloudflare dashboard; never write the value into
 the repo, notes or chat); the section's password is the part after the colon, compared like the lectures'
 (trimmed, any case), cookie `dm` (HMAC). `dmLogin()` forgives slips made typing it in the dashboard (2 Nov
-2026, the owner's first tries): spaces or a line break, or the user name twice ("gurudas:gurudas:…"). `DM_PASSWORD`, if ever set, gives the section a different password.
+2026, the owner's first tries): spaces or a line break, or the user name twice ("<user>:<user>:…"). `DM_PASSWORD`, if ever set, gives the section a different password.
 `/api/lectures/dm` (list, R2 `lectures/dm-catalog.json`) and `/dm-audio/<path in dm/>` (the recording,
 fetched with the login, so the login never reaches the app; SSNS .mp3 paths only). No `DM_LOGIN` → 503 and
 the tab isn't shown. The list is made by `tools/lectures.mjs` (`discipleMeetings()`) from the library's

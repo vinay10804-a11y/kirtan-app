@@ -864,8 +864,7 @@ function rememberSearch(q) {
 }
 
 function searchResults() {
-  const q = norm(S.query.trim());
-  if (!q) {
+  if (!S.query.trim()) {
     const sugg = searchSuggestions();
     if (!S.tracks.length && !S.videos.length) return emptyCatalog();
     const recent = store.get('searches', []);
@@ -873,8 +872,7 @@ function searchResults() {
     return (recent.length ? `<div class="suggest"><h2>Recent searches <button class="text-btn" data-action="clear-searches">Clear</button></h2>${chips(recent)}</div>` : '')
       + (sugg.length ? `<div class="suggest"><h2>Try</h2>${chips(sugg)}</div>` : '');
   }
-  const words = q.split(/\s+/);
-  const match = text => { const hay = norm(text); return words.every(w => hay.includes(w)); };
+  const match = kirtanMatch(S.query);
   const hits = S.tracks.filter(t => match(`${t.title} ${t.album || ''} ${t.place || ''} ${t.artist} ${t.type} ${t.year || ''} ${t.type === 'Mahamantra' ? 'hare krishna kirtan' : ''}`)).slice(0, 150);
   // SoundCloud tracks hosted here are found as Japa audio, not twice.
   const hosted = new Set(S.tracks.filter(t => t.sc).map(t => t.sc));
@@ -2789,10 +2787,10 @@ function renderAddList() {
     if (words.length) lectKeys(true);
     all = words.length ? S.lectures.filter(t => lectHit(t, words)) : S.lectures;
   } else {
-    const words = norm(q).split(/\s+/).filter(Boolean);
+    const match = q ? kirtanMatch(q) : () => true;
     const rank = t => (ARTIST_ORDER.includes(t.artist) ? ARTIST_ORDER.indexOf(t.artist) : ARTIST_ORDER.length);
     all = kirtans()
-      .filter(t => words.every(w => norm(`${t.title} ${t.artist} ${t.type} ${t.place || ''} ${t.year || ''}`).includes(w)))
+      .filter(t => match(`${t.title} ${t.artist} ${t.type} ${t.place || ''} ${t.year || ''}`))
       .sort((a, b) => rank(a) - rank(b) || byTitle(a, b));
   }
   const list = all.slice(0, tab === 'lectures' ? 100 : 200);
@@ -2882,7 +2880,7 @@ function localLibrary() {
   for (const id of new Set([...Object.keys(S.favAt), ...S.favs])) favs[id] = { on: S.favs.has(id), at: S.favAt[id] || 0 };
   const playlists = {};
   for (const [id, at] of Object.entries(S.plDeleted)) playlists[id] = { deleted: true, at };
-  for (const p of S.playlists) playlists[p.id] = { name: p.name, ids: p.ids, created: p.created || 0, at: p.at || 0 };
+  for (const p of S.playlists) playlists[p.id] = { name: p.name, ids: p.ids, ...(p.cover && { cover: p.cover }), created: p.created || 0, at: p.at || 0 };
   const positions = {};
   for (const id of new Set([...Object.keys(S.posAt), ...Object.keys(S.positions)])) positions[id] = { pos: S.positions[id] || 0, at: S.posAt[id] || 0 };
   const last = store.get('last') ? { id: store.get('last'), at: S.lastAt || 0 } : null;
@@ -2898,7 +2896,11 @@ function applyLibrary(lib) {
   // open) still holds the playlist the app shows.
   const byId = new Map(S.playlists.map(p => [p.id, p]));
   S.playlists = Object.entries(lib.playlists).filter(([, p]) => !p.deleted)
-    .map(([id, p]) => Object.assign(byId.get(id) || { id }, { name: p.name, ids: p.ids, created: p.created, at: p.at }))
+    .map(([id, p]) => {
+      const mine = Object.assign(byId.get(id) || { id }, { name: p.name, ids: p.ids, created: p.created, at: p.at });
+      if (p.cover) mine.cover = p.cover; else delete mine.cover;
+      return mine;
+    })
     .sort((a, b) => (a.created || 0) - (b.created || 0));
   plShape = new Map(S.playlists.map(p => [p.id, shapeOf(p)]));
   store.set('favs', [...S.favs]);
@@ -2934,12 +2936,14 @@ function applyLibrary(lib) {
 }
 
 async function apiCall(path, body) {
+  const sent = body === undefined ? undefined : JSON.stringify(body);
   const res = await fetch(`/api/${path}`, {
     method: body === undefined ? 'GET' : 'POST',
     headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: sent,
     credentials: 'same-origin',
-    keepalive: path === 'sync',
+    // Finishes even if the app is closed meanwhile. Browsers refuse it above 64 KB, so a big library goes without.
+    keepalive: path === 'sync' && sent.length < 50000,
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong. Please try again.'), { status: res.status });
@@ -3943,6 +3947,16 @@ function lectArt() {
 function lectNorm(s) {
   return norm(s).replace(/[-–—_/'’]+/g, ' ').replace(/([a-z])(\d)/g, '$1 $2').replace(/sh/g, 's').replace(/ch/g, 'c')
     .replace(/ri/g, 'r').replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/ou/g, 'au').replace(/w/g, 'v');
+}
+// The same for kirtans (audit, 22 Dec 2026: "Sachinandana" found none of 119 recordings, "Gour Krsna" 3 of
+// about 100), and a last "a" may be left off or added (Gaura = Gaur, Vrndavana = Vrindavan, Mayapura = Mayapur),
+// and Narasimha, Nrsimha and Narashima are one name.
+const kirtanNorm = s => lectNorm(s).replace(/\bna?ra?sim+h?a?/g, 'nrsim').replace(/([a-z]{4})a\b/g, '$1');
+// As typed, or forgivingly: the plain match keeps half-typed names working ("naras…").
+function kirtanMatch(q) {
+  const plain = norm(q).split(/\s+/).filter(Boolean), loose = kirtanNorm(q).split(/\s+/).filter(Boolean);
+  const all = (words, hay) => words.length > 0 && words.every(w => hay.includes(w));
+  return text => all(plain, norm(text)) || all(loose, kirtanNorm(text));
 }
 // A searched word and the other ways it's written ("gita" also finds BG verses).
 // (Written in lectNorm's spelling, since that's what they're compared with: "srimad" is "srmad".)
